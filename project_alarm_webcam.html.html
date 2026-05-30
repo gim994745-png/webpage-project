@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alarm Webcam | Project Webpage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="top">
+    <div class="container">
+      <div><strong>Term Project 1</strong></div>
+      <div>
+        <a href="index.html">Personal Page</a>
+        <a href="#motivation">Motivation</a>
+        <a href="#methods">Methods</a>
+        <a href="#results">Results</a>
+        <a href="#discussion">Discussion</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <h1>Alarm Webcam</h1>
+      <div class="sub">A simple webcam-based drowsiness detection and alert system</div>
+      <p>This project detects sleepy facial states from webcam images and attempts to wake the user up by displaying a warning message and playing alarm music.</p>
+      <div class="tags">
+        <span>Computer Vision</span>
+        <span>Teachable Machine</span>
+        <span>Python</span>
+        <span>Human Alert System</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="card">
+        <h2>Title & Authors</h2>
+        <table class="table-like">
+          <tr><th>Project Title</th><td>Alarm Webcam</td></tr>
+          <tr><th>Team Members</th><td>Min Dongwan, Kim Donghyun</td></tr>
+          <tr><th>Student ID</th><td>20260147 (Kim Donghyun)</td></tr>
+          <tr><th>Course</th><td>EF1003 Data Literacy Foundation</td></tr>
+        </table>
+      </section>
+
+      <section id="motivation" class="card">
+        <h2>Motivation & Problem Definition</h2>
+        <p>Students often struggle to maintain concentration while studying, especially during long and repetitive sessions. Our goal was to create a simple system that can detect a drowsy face through a webcam and immediately provide an alert.</p>
+        <p>The main problem is how to distinguish between awake and drowsy facial states reliably enough to trigger a useful warning in real time.</p>
+      </section>
+
+      <section id="methods" class="grid-2">
+        <div class="card">
+          <h2>Dataset</h2>
+          <ul>
+            <li>Images collected with Teachable Machine using webcam captures</li>
+            <li>Additional data gathered from Kaggle to reduce narrow data bias</li>
+            <li>Classes organized into <strong>Awake</strong> and <strong>Drowsy</strong></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Methods</h2>
+          <ul>
+            <li>Image classification model loaded from <code>keras_model.h5</code></li>
+            <li>Live webcam input resized to 224 × 224 for prediction</li>
+            <li>Recent predictions stored in a short list</li>
+            <li>An alarm is triggered when drowsy predictions exceed a user-defined threshold</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>System Workflow</h2>
+        <ol>
+          <li>User inputs a drowsiness threshold.</li>
+          <li>The webcam captures live frames continuously.</li>
+          <li>The model predicts whether each frame is awake or drowsy.</li>
+          <li>Recent states are stored and counted.</li>
+          <li>If drowsy states exceed the threshold, the system prints <strong>WAKE UP!</strong> and plays alarm music.</li>
+        </ol>
+      </section>
+
+      <section id="results" class="card">
+        <h2>Experiments & Results</h2>
+        <p>The project successfully implemented a real-time alert prototype. When the model repeatedly classified the user as drowsy, the program displayed a warning text and triggered audio playback.</p>
+        <div class="note">
+          <strong>Observed result:</strong> The system functioned as a basic proof-of-concept for study assistance and drowsiness warning using only a webcam, a trained image classifier, and simple threshold logic.
+        </div>
+        <table class="table-like" style="margin-top:14px;">
+          <tr><th>Component</th><th>Result</th></tr>
+          <tr><td>Live webcam classification</td><td>Implemented</td></tr>
+          <tr><td>Drowsy-state counting</td><td>Implemented with recent-state list</td></tr>
+          <tr><td>Alarm message</td><td><strong>WAKE UP!</strong> displayed on screen</td></tr>
+          <tr><td>Alarm sound</td><td>Audio playback triggered by threshold condition</td></tr>
+        </table>
+      </section>
+
+      <section id="discussion" class="grid-2">
+        <div class="card">
+          <h2>Discussion</h2>
+          <ul>
+            <li>During training, mislabeled data reduced model performance.</li>
+            <li>The team manually reviewed about 700 images to fix labeling errors.</li>
+            <li>Kaggle data were added to reduce the bias of a narrow webcam-only dataset.</li>
+            <li>The original frame-count logic had a limit mismatch, and the threshold range was revised to improve usability.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Applications & Future Work</h2>
+          <ul>
+            <li>Personal study assistant for detecting concentration loss</li>
+            <li>Basic monitoring prototype for fatigue awareness</li>
+            <li>Improve robustness for different people, lighting, and camera distance</li>
+            <li>Add face-distance handling to avoid false drowsy classification when the face is far from the camera</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>References & Acknowledgement</h2>
+        <ul>
+          <li>Teachable Machine for simple image classification training</li>
+          <li>Kaggle for supplementary image data</li>
+          <li>Python libraries used in the code: OpenCV, NumPy, TensorFlow, Pygame, threading, time</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <div class="container footer">Back to <a href="index.html">Personal Webpage</a></div>
+</body>
+</html>
